@@ -71,6 +71,30 @@ class HealthcarePractitioner(Document):
 		if self.user_id:
 			frappe.permissions.add_user_permission("Healthcare Practitioner", self.name, self.user_id)
 
+		self.update_linked_patient_practitioners()
+
+	def update_linked_patient_practitioners(self):
+		linked_rows = frappe.get_all(
+			"Patient Practitioner",
+			filters={"practitioner": self.name},
+			pluck="name",
+		)
+		if not linked_rows:
+			return
+
+		for row_name in linked_rows:
+			frappe.db.set_value(
+				"Patient Practitioner",
+				row_name,
+				{
+					"practitioner_name": self.practitioner_name,
+					"mobile_phone": self.mobile_phone,
+					"office_phone": self.office_phone,
+					"hospital": self.hospital,
+				},
+				update_modified=False,
+			)
+
 	def set_full_name(self):
 		if self.last_name:
 			self.practitioner_name = " ".join(filter(None, [self.first_name, self.last_name]))

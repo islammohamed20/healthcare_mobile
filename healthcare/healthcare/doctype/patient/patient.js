@@ -93,6 +93,30 @@ frappe.ui.form.on('Patient Relation', {
 	}
 });
 
+frappe.ui.form.on('Patient Practitioner', {
+	practitioner: function(frm, cdt, cdn) {
+		let row = locals[cdt][cdn];
+		if (row.practitioner) {
+			frappe.call({
+				method: 'frappe.client.get_value',
+				args: {
+					doctype: 'Healthcare Practitioner',
+					filters: { name: row.practitioner },
+					fieldname: ['practitioner_name', 'mobile_phone', 'office_phone', 'hospital']
+				},
+				callback: function(r) {
+					if (r.message) {
+						frappe.model.set_value(cdt, cdn, 'practitioner_name', r.message.practitioner_name);
+						frappe.model.set_value(cdt, cdn, 'mobile_phone', r.message.mobile_phone);
+						frappe.model.set_value(cdt, cdn, 'office_phone', r.message.office_phone);
+						frappe.model.set_value(cdt, cdn, 'hospital', r.message.hospital);
+					}
+				}
+			});
+		}
+	}
+});
+
 let create_medical_record = function (frm) {
 	frappe.route_options = {
 		'patient': frm.doc.name,

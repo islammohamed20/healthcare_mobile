@@ -9,16 +9,14 @@
  "field_order": [
   "medication",
   "drug_code",
-  "drug_name",
-  "strength",
-  "strength_uom",
+  "dosage",
+  "period",
   "dosage_form",
+  "time_to_remember",
   "column_break_7",
   "dosage_by_interval",
-  "dosage",
   "interval",
   "interval_uom",
-  "period",
   "number_of_repeats_allowed",
   "section_break_u9av",
   "intent",
@@ -30,19 +28,19 @@
  ],
  "fields": [
   {
+   "fieldname": "medication",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Medication",
+   "options": "Medication"
+  },
+  {
    "fieldname": "drug_code",
    "fieldtype": "Link",
    "ignore_user_permissions": 1,
+   "in_list_view": 1,
    "label": "Drug Code",
    "options": "Item"
-  },
-  {
-   "fetch_from": "drug_code.item_name",
-   "fieldname": "drug_name",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Drug Name / Description",
-   "read_only": 1
   },
   {
    "depends_on": "eval:!doc.dosage_by_interval",
@@ -72,9 +70,16 @@
    "fieldname": "dosage_form",
    "fieldtype": "Link",
    "ignore_user_permissions": 1,
+   "in_list_view": 1,
    "label": "Dosage Form",
    "options": "Dosage Form",
    "reqd": 1
+  },
+  {
+   "fieldname": "time_to_remember",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Time to Remember"
   },
   {
    "fieldname": "column_break_7",
@@ -84,7 +89,6 @@
    "fieldname": "comment",
    "fieldtype": "Small Text",
    "ignore_xss_filter": 1,
-   "in_list_view": 1,
    "label": "Comment"
   },
   {
@@ -93,7 +97,6 @@
    "fetch_if_empty": 1,
    "fieldname": "interval",
    "fieldtype": "Int",
-   "in_list_view": 1,
    "label": "Interval",
    "mandatory_depends_on": "eval:doc.dosage_by_interval"
   },
@@ -113,17 +116,9 @@
    "fetch_if_empty": 1,
    "fieldname": "interval_uom",
    "fieldtype": "Select",
-   "in_list_view": 1,
    "label": "Interval UOM",
    "mandatory_depends_on": "eval:doc.dosage_by_interval",
    "options": "\nHour\nDay"
-  },
-  {
-   "fieldname": "medication",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Medication",
-   "options": "Medication"
   },
   {
    "fetch_from": "medication.strength",

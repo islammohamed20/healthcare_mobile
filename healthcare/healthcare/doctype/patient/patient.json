@@ -48,6 +48,8 @@
   "address_html",
   "column_break_22",
   "contact_html",
+  "sb_practitioner",
+  "patient_practitioner",
   "sb_relation",
   "patient_relation",
   "medical_history_tab",
@@ -218,6 +220,17 @@
    "label": "Phone",
    "no_copy": 1,
    "options": "Phone"
+  },
+  {
+   "fieldname": "sb_practitioner",
+   "fieldtype": "Section Break",
+   "label": "Healthcare Practitioners"
+  },
+  {
+   "fieldname": "patient_practitioner",
+   "fieldtype": "Table",
+   "label": "Patient Practitioners",
+   "options": "Patient Practitioner"
   },
   {
    "fieldname": "sb_relation",

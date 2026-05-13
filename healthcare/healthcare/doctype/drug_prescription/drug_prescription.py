@@ -8,6 +8,42 @@ from frappe.model.document import Document
 
 
 class DrugPrescription(Document):
+	def validate(self):
+		# Auto-fetch drug_code from medication linked items
+		if self.medication and not self.drug_code:
+			linked_item = frappe.db.get_value("Medication Linked Item",
+				{"parent": self.medication},
+				"item"
+			)
+			if linked_item:
+				self.drug_code = linked_item
+				self.drug_name = frappe.db.get_value("Item", linked_item, "item_name")
+	
+	def on_change(self):
+		# Auto-fetch drug_code from medication linked items
+		if self.medication and not self.drug_code:
+			linked_item = frappe.db.get_value("Medication Linked Item",
+				{"parent": self.medication},
+				"item"
+			)
+			if linked_item:
+				self.drug_code = linked_item
+				self.drug_name = frappe.db.get_value("Item", linked_item, "item_name")
+	
+	def autoname(self):
+		pass
+	
+	def set_missing_values(self):
+		# Auto-fetch drug_code from medication linked items
+		if self.medication and not self.drug_code:
+			linked_item = frappe.db.get_value("Medication Linked Item",
+				{"parent": self.medication},
+				"item"
+			)
+			if linked_item:
+				self.drug_code = linked_item
+				self.drug_name = frappe.db.get_value("Item", linked_item, "item_name")
+
 	def get_quantity(self):
 		quantity = 0
 		dosage = None
