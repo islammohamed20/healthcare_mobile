@@ -111,6 +111,7 @@
    "fieldname": "department",
    "fieldtype": "Link",
    "ignore_user_permissions": 1,
+   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Medical Department",
    "options": "Medical Department"
@@ -388,7 +389,7 @@
    "link_fieldname": "practitioner"
   }
  ],
- "modified": "2025-11-26 19:14:01.575157",
+ "modified": "2026-05-24 19:13:45.978904",
  "modified_by": "Administrator",
  "module": "Healthcare",
  "name": "Healthcare Practitioner",
@@ -435,6 +436,7 @@
  ],
  "quick_entry": 1,
  "restrict_to_domain": "Healthcare",
+ "row_format": "Dynamic",
  "search_fields": "practitioner_name, mobile_phone, office_phone",
  "show_name_in_global_search": 1,
  "sort_field": "modified",

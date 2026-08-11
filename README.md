@@ -17,6 +17,12 @@
 
 </div>
 
+### About this Repository / حول هذا المستودع
+
+This repository (`healthcare_mobile`) is a customized version of [Marley Health](https://frappehealth.com), designed and maintained by `islammohamed20` for mobile app integration and extended patient management workflows.
+
+يعتبر هذا المستودع (`healthcare_mobile`) نسخة مخصصة من [Marley Health](https://frappehealth.com)، تم تصميمها وصيانتها بواسطة `islammohamed20` لدعم تكامل تطبيق الموبايل وسير عمل إضافية لإدارة المرضى.
+
 ### Introduction
 
 Marley Health enables the health domain in ERPNext and has various features that will help healthcare practitioners, clinics and hospitals to leverage the power of Frappe and ERPNext. It is built on Frappe, a full-stack, meta-data driven, web framework, and integrates seamlessly with ERPNext, the most agile ERP software. Marley Health helps to manage healthcare workflows efficiently and most of the design is based on HL7 FHIR (Fast Health Interoperability Resources).

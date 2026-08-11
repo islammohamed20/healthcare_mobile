@@ -1,0 +1,157 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:food_name",
+ "creation": "2026-07-26 12:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "food_name",
+  "calories_per_100g",
+  "default_serving_grams",
+  "column_break_1",
+  "protein_per_100g",
+  "carbs_per_100g",
+  "fat_per_100g",
+  "section_break_tags",
+  "arabic_aliases",
+  "english_aliases",
+  "section_break_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "food_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Food Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "Calories per 100 grams of food",
+   "fieldname": "calories_per_100g",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Calories per 100g",
+   "reqd": 1
+  },
+  {
+   "default": "100",
+   "description": "Default serving size in grams when quantity not specified",
+   "fieldname": "default_serving_grams",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Default Serving (grams)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "protein_per_100g",
+   "fieldtype": "Float",
+   "label": "Protein per 100g"
+  },
+  {
+   "fieldname": "carbs_per_100g",
+   "fieldtype": "Float",
+   "label": "Carbs per 100g"
+  },
+  {
+   "fieldname": "fat_per_100g",
+   "fieldtype": "Float",
+   "label": "Fat per 100g"
+  },
+  {
+   "fieldname": "section_break_tags",
+   "fieldtype": "Section Break",
+   "label": "Search Aliases"
+  },
+  {
+   "description": "Comma-separated Arabic names the patient may use (e.g., توست,خبز محمص, bread)",
+   "fieldname": "arabic_aliases",
+   "fieldtype": "Small Text",
+   "label": "Arabic Aliases"
+  },
+  {
+   "description": "Comma-separated English names the patient may use",
+   "fieldname": "english_aliases",
+   "fieldtype": "Small Text",
+   "label": "English Aliases"
+  },
+  {
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-07-26 12:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Healthcare",
+ "name": "Food Item",
+ "naming_rule": "By field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Patient"
+  }
+ ],
+ "search_fields": "food_name,arabic_aliases,english_aliases",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

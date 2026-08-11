@@ -10,6 +10,8 @@
  "document_type": "Document",
  "engine": "InnoDB",
  "field_order": [
+  "dashboard_tab",
+  "details_tab",
   "basic_info",
   "naming_series",
   "first_name",
@@ -42,7 +44,6 @@
   "language",
   "more_info",
   "patient_details",
-  "dashboard_tab",
   "address_and_contact_tab",
   "address_contacts",
   "address_html",
@@ -53,12 +54,16 @@
   "sb_relation",
   "patient_relation",
   "medical_history_tab",
+    "patient_chronic_conditions_section",
+    "patient_chronic_conditions",
   "personal_and_social_history",
   "occupation",
   "column_break_25",
   "marital_status",
   "allergy_medical_and_surgical_history",
   "allergies",
+  "patient_medication_alerts_section",
+  "patient_medication_alerts",
   "medication",
   "column_break_20",
   "medical_history",
@@ -70,7 +75,12 @@
   "alcohol_current_use",
   "column_break_32",
   "surrounding_factors",
-  "other_risk_factors"
+  "other_risk_factors",
+  "patient_medication_alert_tab",
+  "patient_medication_alerts_section",
+  "patient_medication_alerts",
+  "patient_family_history_tab",
+  "patient_family_history"
  ],
  "fields": [
   {
@@ -256,6 +266,17 @@
    "no_copy": 1
   },
   {
+   "fieldname": "patient_medication_alerts_section",
+   "fieldtype": "Section Break",
+   "label": "Patient Medication Alerts"
+  },
+  {
+   "fieldname": "patient_medication_alerts",
+   "fieldtype": "Table",
+   "label": "Patient Medication Alerts",
+   "options": "Patient Medication Alert"
+  },
+  {
    "fieldname": "medication",
    "fieldtype": "Small Text",
    "ignore_xss_filter": 1,
@@ -279,6 +300,17 @@
    "ignore_xss_filter": 1,
    "label": "Surgical History",
    "no_copy": 1
+  },
+  {
+    "fieldname": "patient_chronic_conditions_section",
+    "fieldtype": "Section Break",
+    "label": "Patient Chronic Conditions"
+  },
+  {
+    "fieldname": "patient_chronic_conditions",
+    "fieldtype": "Table",
+    "label": "Patient Chronic Conditions",
+    "options": "Patient Chronic Condition"
   },
   {
    "fieldname": "personal_and_social_history",
@@ -497,6 +529,27 @@
    "fieldname": "medical_history_tab",
    "fieldtype": "Tab Break",
    "label": "Medical History"
+  },
+  {
+    "fieldname": "patient_medication_alert_tab",
+    "fieldtype": "Tab Break",
+    "label": "Patient Medication Alert"
+    },
+    {
+   "fieldname": "patient_family_history_tab",
+   "fieldtype": "Tab Break",
+   "label": "Patient Family History"
+  },
+  {
+   "fieldname": "patient_family_history",
+   "fieldtype": "Table",
+   "label": "Patient Family History",
+   "options": "Patient Family History 2"
+  },
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
   }
  ],
  "grid_page_length": 50,
@@ -516,6 +569,11 @@
   {
    "group": "Appointments and Encounters",
    "link_doctype": "Patient Encounter",
+   "link_fieldname": "patient"
+  },
+  {
+   "group": "Health Tracking",
+   "link_doctype": "Patient Diet Log",
    "link_fieldname": "patient"
   },
   {
@@ -605,10 +663,11 @@
   }
  ],
  "max_attachments": 50,
- "modified": "2026-04-18 12:02:00.596085",
+ "modified": "2026-05-21 17:26:23.746650",
  "modified_by": "Administrator",
  "module": "Healthcare",
  "name": "Patient",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {

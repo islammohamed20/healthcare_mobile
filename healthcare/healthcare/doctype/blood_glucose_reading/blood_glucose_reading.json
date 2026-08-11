@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:BGR-{patient}-{reading_date}-{#####}",
+ "creation": "2026-05-03 23:41:00.357815",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "patient",
+  "column_break_abaw",
+  "reading_date",
+  "6_blood_sugar_readings_section",
+  "fasting_",
+  "post_breakfast",
+  "pre_lunch",
+  "post_lunch",
+  "pre_dinner",
+  "random",
+  "section_break_owhh",
+  "small_text_zeey"
+ ],
+ "fields": [
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_abaw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reading_date",
+   "fieldtype": "Date",
+   "label": "Reading Date"
+  },
+  {
+   "fieldname": "6_blood_sugar_readings_section",
+   "fieldtype": "Section Break",
+   "label": "6 Blood Sugar Readings"
+  },
+  {
+   "fieldname": "fasting_",
+   "fieldtype": "Float",
+   "label": "\u0642\u0628\u0644 \u0627\u0644\u0627\u0641\u0637\u0627\u0631"
+  },
+  {
+   "fieldname": "post_breakfast",
+   "fieldtype": "Float",
+   "label": "\u0628\u0639\u062f \u0627\u0644\u0627\u0641\u0637\u0627\u0631 \u0628\u0633\u0627\u0639\u062a\u064a\u0646"
+  },
+  {
+   "fieldname": "pre_lunch",
+   "fieldtype": "Float",
+   "label": "\u0642\u0628\u0644 \u0627\u0644\u063a\u062f\u0627\u0621"
+  },
+  {
+   "fieldname": "post_lunch",
+   "fieldtype": "Float",
+   "label": "\u0628\u0639\u062f \u0627\u0644\u063a\u062f\u0627\u0621 \u0628\u0633\u0627\u0639\u062a\u064a\u0646"
+  },
+  {
+   "fieldname": "pre_dinner",
+   "fieldtype": "Float",
+   "label": "\u0642\u0628\u0644 \u0627\u0644\u0639\u0634\u0627\u0621"
+  },
+  {
+   "fieldname": "random",
+   "fieldtype": "Float",
+   "label": "\u0628\u0639\u062f \u0627\u0644\u0639\u0634\u0627\u0621 \u0628\u0633\u0627\u0639\u062a\u064a\u0646"
+  },
+  {
+   "fieldname": "section_break_owhh",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "small_text_zeey",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-20 14:51:30.978669",
+ "modified_by": "Administrator",
+ "module": "Healthcare",
+ "name": "Blood Glucose Reading",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

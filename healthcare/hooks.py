@@ -118,6 +118,7 @@ doc_events = {
 		"on_submit": "healthcare.healthcare.utils.manage_invoice_submit_cancel",
 		"on_cancel": "healthcare.healthcare.utils.manage_invoice_submit_cancel",
 		"validate": "healthcare.healthcare.utils.manage_invoice_validate",
+		"on_update_after_submit": "healthcare.healthcare.utils.update_request_for_medicine_status",
 	},
 	"Company": {
 		"after_insert": "healthcare.healthcare.utils.create_healthcare_service_unit_tree_root",
@@ -293,4 +294,12 @@ treeviews = [
 
 company_data_to_be_ignored = [
 	"Healthcare Service Unit",
+]
+
+# Fixtures: pre-populated Food Item master data for calorie estimation
+fixtures = [
+	{
+		"dt": "Food Item",
+		"filters": [["owner", "=", "Administrator"]],
+	},
 ]

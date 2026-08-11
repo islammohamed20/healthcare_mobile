@@ -48,10 +48,22 @@ frappe.ui.form.on('Patient', {
 				}, __('Create'));
 				frm.toggle_enable(['customer'], 0);
 			}
+			update_family_history_alert(frm);
 			frappe.contacts.render_address_and_contact(frm);
 			erpnext.utils.set_party_dashboard_indicators(frm);
 		} else {
 			frappe.contacts.clear_address_and_contact(frm);
+		}
+	},
+
+	before_save: function(frm) {
+		// Preserve owner field for existing Patient Family History rows
+		if (frm.doc.patient_family_history && frm.doc.patient_family_history.length > 0) {
+			frm.doc.patient_family_history.forEach(function(row) {
+				if (row.name && row.__owner_backup) {
+					row.owner = row.__owner_backup;
+				}
+			});
 		}
 	},
 
@@ -61,6 +73,37 @@ frappe.ui.form.on('Patient', {
 		} else {
 			$(frm.fields_dict['age_html'].wrapper).html('');
 		}
+		
+		// Backup owner for existing Patient Family History rows
+		if (!frm.is_new() && frm.doc.patient_family_history) {
+			frm.doc.patient_family_history.forEach(function(row) {
+				if (row.name && row.owner) {
+					row.__owner_backup = row.owner;
+				}
+			});
+		}
+	}
+	,
+	patient_family_history_add: function (frm) {
+		update_family_history_alert(frm);
+	},
+	patient_family_history_remove: function (frm) {
+		update_family_history_alert(frm);
+	}
+});
+
+frappe.ui.form.on('Patient Family History', {
+	family_member: function (frm) {
+		update_family_history_alert(frm);
+	},
+	disease: function (frm) {
+		update_family_history_alert(frm);
+	},
+	relationship_side: function (frm) {
+		update_family_history_alert(frm);
+	},
+	status: function (frm) {
+		update_family_history_alert(frm);
 	}
 });
 
@@ -125,6 +168,49 @@ let create_medical_record = function (frm) {
 		'reference_owner': frm.doc.owner
 	};
 	frappe.new_doc('Patient Medical Record');
+};
+
+let update_family_history_alert = function (frm) {
+	if (!frm || !frm.doc || !Array.isArray(frm.doc.patient_family_history)) {
+		return;
+	}
+
+	// Clear previous alerts
+	frm.dashboard.set_headline('');
+
+	// Get all unique diseases from family history
+	const diseases = [];
+	frm.doc.patient_family_history.forEach((row) => {
+		if (row && row.disease) {
+			// Avoid duplicates
+			if (!diseases.includes(row.disease)) {
+				diseases.push(row.disease);
+			}
+		}
+	});
+
+	// If there are diseases, show alerts
+	if (diseases.length > 0) {
+		let headline_messages = [];
+		
+		diseases.forEach((disease, index) => {
+			const alert_message = __('يوجد تاريخ عائلي لـ {0} — يُنصح بمتابعة دورية', [disease]);
+			headline_messages.push(`<span class="text-warning">${alert_message}</span>`);
+			
+			// Show popup alert with delay for each disease
+			setTimeout(() => {
+				frappe.show_alert({
+					message: alert_message,
+					indicator: 'orange'
+				}, 5);
+			}, index * 500); // 500ms delay between each alert
+		});
+
+		// Set dashboard headline with all diseases
+		if (headline_messages.length > 0) {
+			frm.dashboard.set_headline(headline_messages.join('<br>'));
+		}
+	}
 };
 
 let get_age = function (birth) {

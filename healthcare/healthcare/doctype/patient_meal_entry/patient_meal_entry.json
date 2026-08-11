@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-07-12 09:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "meal_type",
+  "meal_time",
+  "column_break_3",
+  "quick_description",
+  "section_break_5",
+  "food_item",
+  "quantity_grams",
+  "column_break_8",
+  "calories",
+  "protein_grams",
+  "carbs_grams",
+  "fat_grams",
+  "section_break_notes",
+  "notes",
+  "meal_image"
+ ],
+ "fields": [
+  {
+   "fieldname": "meal_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Meal Type",
+   "options": "\nBreakfast\nMorning Snack\nLunch\nAfternoon Snack\nDinner\nEvening Snack\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "meal_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Time"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Quick text entry: e.g., 'Chicken and Molokhia' or 'Apple'",
+   "fieldname": "quick_description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Quick Description"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Detailed Food Items (Optional)"
+  },
+  {
+   "description": "Detailed food items (one per line)",
+   "fieldname": "food_item",
+   "fieldtype": "Small Text",
+   "label": "Food Items"
+  },
+  {
+   "fieldname": "quantity_grams",
+   "fieldtype": "Float",
+   "label": "Total Quantity (grams)"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "calories",
+   "fieldtype": "Float",
+   "label": "Estimated Calories (kcal)"
+  },
+  {
+   "fieldname": "protein_grams",
+   "fieldtype": "Float",
+   "label": "Protein (g)"
+  },
+  {
+   "fieldname": "carbs_grams",
+   "fieldtype": "Float",
+   "label": "Carbohydrates (g)"
+  },
+  {
+   "fieldname": "fat_grams",
+   "fieldtype": "Float",
+   "label": "Fat (g)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break",
+   "label": "Additional Information"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "meal_image",
+   "fieldtype": "Attach Image",
+   "label": "Meal Photo (Optional)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-07-12 09:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Healthcare",
+ "name": "Patient Meal Entry",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

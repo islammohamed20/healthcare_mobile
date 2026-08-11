@@ -48,6 +48,10 @@ frappe.ui.form.on('Patient Encounter', {
 		refresh_field('drug_prescription');
 		refresh_field('lab_test_prescription');
 
+		if (frm.doc.patient) {
+			load_patient_medication_alerts(frm);
+		}
+
 		if (!frm.doc.__islocal) {
 			if (frm.doc.docstatus === 1) {
 				if(!['Discharge Scheduled', 'Admission Scheduled', 'Admitted'].includes(frm.doc.inpatient_status)) {
@@ -206,6 +210,7 @@ frappe.ui.form.on('Patient Encounter', {
 
 	patient: function(frm) {
 		frm.events.set_patient_info(frm);
+		load_patient_medication_alerts(frm);
 	},
 
 	practitioner: function(frm) {
@@ -280,6 +285,7 @@ frappe.ui.form.on('Patient Encounter', {
 				}
 			});
 		} else {
+			frm.patient_medication_alerts = [];
 			let values = {
 				'patient_age': '',
 				'patient_name':'',
@@ -648,6 +654,7 @@ frappe.ui.form.on('Drug Prescription', {
 		// to set drug_code(item) if Medication Item table have only one item
 		let child = locals[cdt][cdn];
 		if (!child.medication) {
+			check_medication_alert_for_row(frm, cdt, cdn);
 			return;
 		}
 
@@ -667,11 +674,84 @@ frappe.ui.form.on('Drug Prescription', {
 					} else {
 						frappe.model.set_value(cdt, cdn, 'drug_code', "");
 					}
+					check_medication_alert_for_row(frm, cdt, cdn);
 				}
 			}
 		});
+	},
+
+	drug_code: function(frm, cdt, cdn) {
+		check_medication_alert_for_row(frm, cdt, cdn);
 	}
 });
+
+
+let load_patient_medication_alerts = function(frm) {
+	if (!frm.doc.patient) {
+		frm.patient_medication_alerts = [];
+		return;
+	}
+
+	frappe.call({
+		method: 'healthcare.healthcare.doctype.patient_encounter.patient_encounter.get_patient_medication_alerts',
+		args: {
+			patient: frm.doc.patient
+		},
+		callback: function(r) {
+			if (r && !r.exc) {
+				frm.patient_medication_alerts = r.message || [];
+				(frm.doc.drug_prescription || []).forEach((row) => {
+					check_medication_alert_for_row(frm, row.doctype, row.name);
+				});
+			}
+		}
+	});
+};
+
+
+let check_medication_alert_for_row = function(frm, cdt, cdn) {
+	if (!frm || !frm.doc || !frm.doc.patient) {
+		return;
+	}
+
+	const row = locals[cdt] && locals[cdt][cdn];
+	if (!row) {
+		return;
+	}
+
+	const alerts = frm.patient_medication_alerts || [];
+	if (!alerts.length) {
+		return;
+	}
+
+	const hit = alerts.find((alert) => {
+		const by_medication = row.medication && alert.medication && row.medication === alert.medication;
+		return by_medication;
+	});
+
+	if (hit) {
+		const message = __('تحذير: هذا الدواء مسجل كممنوع أو توجد حساسية منه لهذا المريض');
+		const details = [
+			hit.alert_type ? __('Type: {0}', [hit.alert_type]) : null,
+			hit.reason ? __('Reason: {0}', [hit.reason]) : null,
+			hit.severity ? __('Severity: {0}', [hit.severity]) : null,
+			hit.reaction_symptoms ? __('Reaction: {0}', [hit.reaction_symptoms]) : null,
+			hit.notes ? __('Notes: {0}', [hit.notes]) : null,
+		].filter(Boolean).join('<br>');
+
+		frappe.show_alert({ message: message, indicator: 'red' }, 8);
+		if (!row.__medication_alert_popup_shown) {
+			frappe.msgprint({
+				title: __('Medication Alert'),
+				message: `<span class="text-danger">${message}</span>${details ? `<br><br>${details}` : ''}`,
+				indicator: 'red'
+			});
+			row.__medication_alert_popup_shown = 1;
+		}
+	} else {
+		row.__medication_alert_popup_shown = 0;
+	}
+};
 
 
 var apply_code_sm_filter_to_child = function(frm, field, table_list, code_system) {

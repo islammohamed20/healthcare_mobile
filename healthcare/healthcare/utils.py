@@ -1415,3 +1415,27 @@ def add_node():
 		args.parent_healthcare_service_unit = None
 
 	frappe.get_doc(args).insert()
+
+
+def update_request_for_medicine_status(doc, method):
+	"""Update Request for Medicine status when Sales Invoice is paid"""
+	if doc.doctype != "Sales Invoice":
+		return
+
+	# Check if invoice is paid
+	if doc.status == "Paid" or doc.outstanding_amount == 0:
+		# Find Request for Medicine linked to this invoice
+		request_for_medicine = frappe.db.get_value(
+			"Request for Medicine",
+			{"sales_invoice": doc.name},
+			"name"
+		)
+
+		if request_for_medicine:
+			# Update status to "تم الدفع" (Paid)
+			frappe.db.set_value("Request for Medicine", request_for_medicine, "status", "تم الدفع")
+			frappe.msgprint(
+				f"تم تحديث حالة طلب الدواء {request_for_medicine} إلى تم الدفع",
+				title="تحديث الحالة",
+				indicator="green"
+			)

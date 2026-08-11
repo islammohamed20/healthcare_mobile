@@ -24,7 +24,7 @@ def _send_whatsapp(number, text):
     url = f'{cfg["base_url"]}/message/sendText/{cfg["instance"]}'
     headers = {"apikey": cfg["api_key"], "Content-Type": "application/json"}
     payload = {"number": number, "text": text}
-    res = requests.post(url, json=payload, headers=headers, timeout=15)
+    res = requests.post(url, json=payload, headers=headers, timeout=60)
     if res.status_code >= 300:
         frappe.throw(res.text)
 

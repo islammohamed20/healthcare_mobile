@@ -43,6 +43,10 @@ frappe.ui.form.on('Sales Invoice', {
 					}
 				})
 			},__('Get Items From'));
+
+			frm.add_custom_button(__('Request for Medicine'), function() {
+				get_items_from_request_for_medicine(frm);
+			}, __('Get Items From'));
 		}
 	},
 
@@ -340,6 +344,60 @@ var list_row_data_items = function(head, $row, result, invoice_healthcare_servic
 				</div>`).append($row);
 	}
 	return $row
+};
+
+var get_items_from_request_for_medicine = function(frm) {
+	var dialog = new frappe.ui.Dialog({
+		title: __("Get Items from Request for Medicine"),
+		fields: [
+			{
+				fieldtype: "Link",
+				options: "Patient",
+				label: "Patient",
+				fieldname: "patient",
+				reqd: true
+			},
+			{
+				fieldtype: "Link",
+				options: "Request for Medicine",
+				label: "Request for Medicine",
+				fieldname: "request_for_medicine",
+				reqd: true,
+				get_query: function() {
+					return {
+						filters: {
+							patient: dialog.get_value("patient"),
+							status: ["!=", "تم الدفع"]
+						}
+					};
+				}
+			}
+		],
+		primary_action_label: __("Get Items"),
+		primary_action(values) {
+			frappe.call({
+				method: "healthcare.healthcare.doctype.request_for_medicine.request_for_medicine.make_sales_invoice",
+				args: { source_name: values.request_for_medicine },
+				callback(r) {
+					if (r.message && r.message.items) {
+						r.message.items.forEach(function(item) {
+							let row = frappe.model.add_child(frm.doc, "Sales Invoice Item", "items");
+							frappe.model.set_value(row.doctype, row.name, "item_code", item.item_code);
+							frappe.model.set_value(row.doctype, row.name, "qty", item.qty);
+							frappe.model.set_value(row.doctype, row.name, "rate", item.rate);
+						});
+						if (!frm.doc.patient && values.patient) {
+							frm.set_value("patient", values.patient);
+						}
+						frm.refresh_fields();
+						dialog.hide();
+					}
+				}
+			});
+		}
+	});
+	dialog.set_value("patient", frm.doc.patient || "");
+	dialog.show();
 };
 
 var add_to_item_line = function(frm, checked_values, invoice_healthcare_services){

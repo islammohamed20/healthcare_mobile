@@ -31,10 +31,51 @@ class Patient(Document):
 		load_address_and_contact(self)
 		self.load_dashboard_info()
 
+	def before_validate(self):
+		self.preserve_family_history_created_by()
+
 	def validate(self):
+		self.preserve_family_history_created_by()
+		self.validate_family_members()
 		self.set_full_name()
 		self.flags.is_new_doc = self.is_new()
 		self.flags.existing_customer = self.is_new() and bool(self.customer)
+
+	def validate_family_members(self):
+		"""Validate that there is only one Father and one Mother in family history"""
+		if not self.get("patient_family_history"):
+			return
+
+		father_count = 0
+		mother_count = 0
+
+		for row in self.get("patient_family_history"):
+			if row.family_member == "Father":
+				father_count += 1
+			elif row.family_member == "Mother":
+				mother_count += 1
+
+		if father_count > 1:
+			frappe.throw(_("Cannot add more than one Father in Family History"))
+
+		if mother_count > 1:
+			frappe.throw(_("Cannot add more than one Mother in Family History"))
+
+	def preserve_family_history_created_by(self):
+		"""Preserve the original owner (Created By) of existing child rows to avoid validation errors"""
+		if not self.get("patient_family_history"):
+			return
+
+		# Get existing row owners from database directly
+		for row in self.get("patient_family_history"):
+			if row.name and not row.is_new():
+				try:
+					owner = frappe.db.get_value("Patient Family History", row.name, "owner")
+					if owner:
+						row.owner = owner
+				except Exception:
+					# Row might not exist in database yet
+					pass
 
 	def before_insert(self):
 		self.set_missing_customer_details()

@@ -9,7 +9,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
-from frappe.utils import add_days, getdate
+from frappe.utils import add_days, getdate, nowdate
 
 from healthcare.healthcare.utils import get_medical_codes
 
@@ -493,6 +493,36 @@ def get_medications_query(doctype, txt, searchfield, start, page_len, filters):
 @frappe.whitelist()
 def get_medications(medication):
 	return frappe.get_all("Medication Linked Item", {"parent": medication}, ["item"])
+
+
+@frappe.whitelist()
+def get_patient_medication_alerts(patient):
+	if not patient:
+		return []
+
+	today = getdate(nowdate())
+	alerts = frappe.get_all(
+		"Patient Medication Alert",
+		filters={"parent": patient, "active": 1},
+		fields=[
+			"medication",
+			"alert_type",
+			"reason",
+			"severity",
+			"reaction_symptoms",
+			"notes",
+			"added_by",
+			"start_date",
+			"end_date",
+		],
+	)
+
+	return [
+		alert
+		for alert in alerts
+		if (not alert.get("start_date") or getdate(alert.get("start_date")) <= today)
+		and (not alert.get("end_date") or getdate(alert.get("end_date")) >= today)
+	]
 
 
 @frappe.whitelist()

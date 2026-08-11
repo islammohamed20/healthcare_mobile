@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-05-21 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "disease",
+  "diagnosis_date",
+  "severity",
+  "status",
+  "treating_doctor",
+    "active",
+    "column_break_xjcf",
+    "current_treatment",
+    "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "disease",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Disease",
+   "options": "Diagnosis",
+   "reqd": 1
+  },
+  {
+   "fieldname": "diagnosis_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Diagnosis Date"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Severity",
+   "options": "\nMild\nModerate\nSevere"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "\nActive\nControlled\nResolved"
+  },
+  {
+   "fieldname": "current_treatment",
+   "fieldtype": "Small Text",
+   "label": "Current Treatment"
+  },
+  {
+   "fieldname": "treating_doctor",
+   "fieldtype": "Link",
+   "label": "Treating Doctor",
+   "options": "Healthcare Practitioner"
+  },
+  {
+    "default": "1",
+    "fieldname": "active",
+    "fieldtype": "Check",
+    "in_list_view": 1,
+    "label": "Active"
+  },
+  {
+    "fieldname": "column_break_xjcf",
+    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes",
+    "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "module": "Healthcare",
+ "name": "Patient Chronic Condition",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

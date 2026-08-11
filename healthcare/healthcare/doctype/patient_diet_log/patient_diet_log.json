@@ -1,0 +1,284 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-07-12 09:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "patient",
+  "patient_name",
+  "log_date",
+  "column_break_4",
+  "weight_kg",
+  "vital_signs_reference",
+  "entry_mode",
+  "section_break_quick",
+  "quick_notes",
+  "estimated_calories",
+  "section_break_meals",
+  "meals",
+  "section_break_summary",
+  "total_meals",
+  "total_calories",
+  "column_break_12",
+  "total_protein",
+  "total_carbs",
+  "total_fat",
+  "section_break_wellness",
+  "water_intake_liters",
+  "exercise_minutes",
+  "sleep_hours",
+  "column_break_wellness",
+  "mood",
+  "energy_level",
+  "section_break_notes",
+  "daily_notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HLC-DIET-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "patient.patient_name",
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Patient Name",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "log_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Date",
+   "reqd": 1,
+   "unique": 0
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Current weight in kilograms",
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "label": "Weight (kg)"
+  },
+  {
+   "fieldname": "vital_signs_reference",
+   "fieldtype": "Link",
+   "label": "Related Vital Signs",
+   "options": "Vital Signs",
+   "read_only": 1
+  },
+  {
+   "default": "Simple",
+   "description": "Simple: Quick text entry | Detailed: Track macros and quantities",
+   "fieldname": "entry_mode",
+   "fieldtype": "Select",
+   "label": "Entry Mode",
+   "options": "Simple\nDetailed"
+  },
+  {
+   "depends_on": "eval:doc.entry_mode == 'Simple'",
+   "fieldname": "section_break_quick",
+   "fieldtype": "Section Break",
+   "label": "Quick Daily Food Log"
+  },
+  {
+   "depends_on": "eval:doc.entry_mode == 'Simple'",
+   "description": "Quick note about what you ate today (e.g., 'Lunch: Chicken and Molokhia, Dinner: Apple')",
+   "fieldname": "quick_notes",
+   "fieldtype": "Text",
+   "label": "What did you eat today?"
+  },
+  {
+   "depends_on": "eval:doc.entry_mode == 'Simple'",
+   "description": "Approximate total calories calculated from the food database. Click 'Calculate Estimated Calories' to update.",
+   "fieldname": "estimated_calories",
+   "fieldtype": "Float",
+   "label": "Estimated Calories (kcal)",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.entry_mode == 'Detailed'",
+   "fieldname": "section_break_meals",
+   "fieldtype": "Section Break",
+   "label": "Meals"
+  },
+  {
+   "depends_on": "eval:doc.entry_mode == 'Detailed'",
+   "fieldname": "meals",
+   "fieldtype": "Table",
+   "label": "Meal Entries",
+   "options": "Patient Meal Entry"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_summary",
+   "fieldtype": "Section Break",
+   "label": "Daily Summary (Auto-calculated)"
+  },
+  {
+   "fieldname": "total_meals",
+   "fieldtype": "Int",
+   "label": "Total Meals",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_calories",
+   "fieldtype": "Float",
+   "label": "Total Calories (kcal)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_protein",
+   "fieldtype": "Float",
+   "label": "Total Protein (g)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_carbs",
+   "fieldtype": "Float",
+   "label": "Total Carbs (g)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_fat",
+   "fieldtype": "Float",
+   "label": "Total Fat (g)",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_wellness",
+   "fieldtype": "Section Break",
+   "label": "Wellness Tracking (Optional)"
+  },
+  {
+   "fieldname": "water_intake_liters",
+   "fieldtype": "Float",
+   "label": "Water Intake (Liters)"
+  },
+  {
+   "fieldname": "exercise_minutes",
+   "fieldtype": "Int",
+   "label": "Exercise (Minutes)"
+  },
+  {
+   "fieldname": "sleep_hours",
+   "fieldtype": "Float",
+   "label": "Sleep (Hours)"
+  },
+  {
+   "fieldname": "column_break_wellness",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mood",
+   "fieldtype": "Select",
+   "label": "Mood",
+   "options": "\nExcellent\nGood\nNeutral\nPoor\nVery Poor"
+  },
+  {
+   "fieldname": "energy_level",
+   "fieldtype": "Select",
+   "label": "Energy Level",
+   "options": "\nVery High\nHigh\nNormal\nLow\nVery Low"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break",
+   "label": "Additional Notes"
+  },
+  {
+   "fieldname": "daily_notes",
+   "fieldtype": "Text Editor",
+   "label": "Daily Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Patient Diet Log",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+  "links": [],
+ "modified": "2026-07-12 09:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Healthcare",
+ "name": "Patient Diet Log",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Patient",
+   "write": 1
+  }
+ ],
+ "restrict_to_domain": "Healthcare",
+ "search_fields": "patient,patient_name,log_date",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "track_seen": 1
+}
